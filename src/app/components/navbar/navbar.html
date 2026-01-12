@@ -1,0 +1,44 @@
+<nav class="sticky top-0 left-0 right-0 z-50 transition-all duration-300" [class.nav-scrolled]="isScrolled"
+  [class.nav-hidden]="isNavbarHidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+    <div class="flex justify-between items-center py-4">
+      <!-- Logo -->
+      <a href="#hero" class="text-2xl font-bold font-mono group">
+        <span
+          class="gradient-text inline-block transition-all duration-300 group-hover:scale-110 group-hover:tracking-wider">
+          MN
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a *ngFor="let item of navItems" [href]="item.href"
+          class="text-slate-300 hover:text-electric-blue-400 smooth-transition text-sm font-medium">
+          {{ item.label }}
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button (click)="toggleMobileMenu()"
+        class="md:hidden text-slate-400 hover:text-electric-blue-500 smooth-transition p-2" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path *ngIf="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+          <path *ngIf="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div *ngIf="mobileMenuOpen"
+      class="md:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/50 shadow-2xl animate-fade-in-up overflow-hidden">
+      <div class="flex flex-col p-6 space-y-4">
+        <a *ngFor="let item of navItems" [href]="item.href" (click)="closeMobileMenu()"
+          class="text-xl font-bold text-slate-100 hover:text-electric-blue-400 smooth-transition tracking-tight py-2 border-b border-white/5 last:border-none">
+          {{ item.label }}
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

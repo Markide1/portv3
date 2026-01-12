@@ -1,0 +1,150 @@
+<section id="tools" class="section-padding bg-deep-slate relative overflow-hidden">
+  <!-- Dynamic Background Glow -->
+  <div
+    class="absolute top-1/4 left-1/4 w-96 h-96 bg-electric-blue-500/10 rounded-full blur-[100px] pointer-events-none">
+  </div>
+  <div
+    class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-electric-blue-500/10 rounded-full blur-[100px] pointer-events-none">
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <!-- Section Header -->
+    <div class="mb-12 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mb-6">Technologies & Tools</h2>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="flex flex-wrap justify-center gap-4 mb-16">
+      <button (click)="setActiveTab('frontend')" [class.bg-electric-blue-500]="activeTab === 'frontend'"
+        [class.text-white]="activeTab === 'frontend'" [class.text-slate-400]="activeTab !== 'frontend'"
+        class="px-6 py-2 rounded-full font-medium transition-all duration-300 hover:text-white hover:bg-white/5 border border-white/5 backdrop-blur-sm">
+        Frontend
+      </button>
+      <button (click)="setActiveTab('backend')" [class.bg-electric-blue-500]="activeTab === 'backend'"
+        [class.text-white]="activeTab === 'backend'" [class.text-slate-400]="activeTab !== 'backend'"
+        class="px-6 py-2 rounded-full font-medium transition-all duration-300 hover:text-white hover:bg-white/5 border border-white/5 backdrop-blur-sm">
+        Backend
+      </button>
+      <button (click)="setActiveTab('database')" [class.bg-electric-blue-500]="activeTab === 'database'"
+        [class.text-white]="activeTab === 'database'" [class.text-slate-400]="activeTab !== 'database'"
+        class="px-6 py-2 rounded-full font-medium transition-all duration-300 hover:text-white hover:bg-white/5 border border-white/5 backdrop-blur-sm">
+        Database
+      </button>
+      <button (click)="setActiveTab('tools')" [class.bg-electric-blue-500]="activeTab === 'tools'"
+        [class.text-white]="activeTab === 'tools'" [class.text-slate-400]="activeTab !== 'tools'"
+        class="px-6 py-2 rounded-full font-medium transition-all duration-300 hover:text-white hover:bg-white/5 border border-white/5 backdrop-blur-sm">
+        Tools
+      </button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="min-h-[400px]">
+
+      <!-- Frontend Tab -->
+      <div *ngIf="activeTab === 'frontend'" class="animate-fade-in-up">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <a [href]="skill.url" target="_blank" rel="noopener noreferrer" *ngFor="let skill of frontendSkills"
+            class="relative rounded-2xl cursor-pointer p-6 text-center group border border-transparent bg-transparent hover:bg-white/5 hover:border-electric-blue-500/50 transition-all duration-300 overflow-hidden min-h-[140px] flex flex-col items-center justify-center">
+
+            <!-- Hover Overlay -->
+            <div
+              class="absolute inset-0 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+            </div>
+
+            <!-- Icon -->
+            <div class="relative z-10 w-16 h-16 group-hover:scale-110 smooth-transition group-hover:text-white"
+              [innerHTML]="getSafeIcon(skill.icon)"></div>
+
+            <!-- Name (Hidden initially, slides up on hover) -->
+            <div
+              class="relative z-10 text-white font-bold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 mt-2">
+              {{ skill.name }}
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Backend Tab -->
+      <div *ngIf="activeTab === 'backend'" class="animate-fade-in-up">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <a [href]="skill.url" target="_blank" rel="noopener noreferrer" *ngFor="let skill of backendSkills"
+            class="relative rounded-2xl cursor-pointer p-6 text-center group border border-transparent bg-transparent hover:bg-white/5 hover:border-electric-blue-500/50 transition-all duration-300 overflow-hidden min-h-[140px] flex flex-col items-center justify-center">
+
+            <div
+              class="absolute inset-0 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+            </div>
+
+            <div class="relative z-10 w-16 h-16 group-hover:scale-110 smooth-transition group-hover:text-white"
+              [innerHTML]="getSafeIcon(skill.icon)"></div>
+
+            <div
+              class="relative z-10 text-white font-bold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 mt-2">
+              {{ skill.name }}
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Database Tab -->
+      <div *ngIf="activeTab === 'database'" class="animate-fade-in-up">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+          <a [href]="skill.url" target="_blank" rel="noopener noreferrer" *ngFor="let skill of databaseSkills"
+            class="relative rounded-2xl cursor-pointer p-6 text-center group border border-transparent bg-transparent hover:bg-white/5 hover:border-electric-blue-500/50 transition-all duration-300 overflow-hidden min-h-[140px] flex flex-col items-center justify-center">
+
+            <div
+              class="absolute inset-0 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+            </div>
+
+            <div class="relative z-10 w-16 h-16 group-hover:scale-110 smooth-transition group-hover:text-white"
+              [innerHTML]="getSafeIcon(skill.icon)"></div>
+
+            <div
+              class="relative z-10 text-white font-bold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 mt-2">
+              {{ skill.name }}
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tools Tab -->
+      <div *ngIf="activeTab === 'tools'" class="animate-fade-in-up">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+          <a [href]="skill.url" target="_blank" rel="noopener noreferrer" *ngFor="let skill of toolsSkills"
+            class="relative rounded-2xl cursor-pointer p-6 text-center group border border-transparent bg-transparent hover:bg-white/5 hover:border-electric-blue-500/50 transition-all duration-300 overflow-hidden min-h-[140px] flex flex-col items-center justify-center">
+
+            <div
+              class="absolute inset-0 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+            </div>
+
+            <div class="relative z-10 w-16 h-16 group-hover:scale-110 smooth-transition group-hover:text-white"
+              [innerHTML]="getSafeIcon(skill.icon)"></div>
+
+            <div
+              class="relative z-10 text-white font-bold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 mt-2">
+              {{ skill.name }}
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Professional Journey CTA -->
+    <div class="mt-20 text-center animate-fade-in-up" style="animation-delay: 0.4s">
+      <a href="#journey"
+        class="inline-flex items-center gap-3 px-8 py-4 bg-electric-blue-500/10 hover:bg-electric-blue-500 text-electric-blue-400 hover:text-white border border-electric-blue-500/30 rounded-full text-sm font-semibold transition-all duration-300 group">
+        <svg class="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        View Professional Journey
+        <svg class="w-4 h-4 transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
